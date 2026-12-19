@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "auto-commit Locale",
+  "$id": "https://braco.dev/schemas/commit-locale.schema.json",
+  "title": "VSConde AutoCommit Locale",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "types", "actions", "templates", "body"],
@@ -17,7 +18,7 @@
     },
     "types": {
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": { "$ref": "#/$defs/typeEntry" },
       "required": [
         "feat",
         "fix",
@@ -80,7 +81,8 @@
       "required": ["label", "emoji"],
       "properties": {
         "label": { "type": "string", "minLength": 1 },
-        "emoji": { "type": "string", "minLength": 1 }
+        "emoji": { "type": "string", "minLength": 1 },
+        "pluralLabel": { "type": "string", "minLength": 1 }
       }
     }
   }
