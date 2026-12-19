@@ -1,4 +1,4 @@
-# Commit Generator (Extensión de VS Code)
+# auto-commit
 
 Generador de mensajes de commit determinista y **sin IA** para Visual Studio Code. Analiza cambios de Git (creados, modificados, eliminados, renombrados) y formatea el mensaje usando archivos JSON externos.
 
@@ -10,6 +10,6 @@ Generador de mensajes de commit determinista y **sin IA** para Visual Studio Cod
 - **Formatos**: `conventional`, `gitmoji` y `simple`.
 
 ## Configuración
-- `commitGenerator.language`: Código de idioma (`en`, `es` o nombre de un JSON sin extensión). Por defecto: `en`.
-- `commitGenerator.localesPath`: Carpeta de traducciones adicionales. Por defecto: `.vscode/commit-locales`.
-- `commitGenerator.commitFormat`: `conventional` | `gitmoji` | `simple`. Por defecto: `conventional`.
+- `autoCommit.language`: Código de idioma (`en`, `es` o nombre de un JSON sin extensión). Por defecto: `en`.
+- `autoCommit.localesPath`: Carpeta de traducciones adicionales. Por defecto: `.vscode/commit-locales`.
+- `autoCommit.commitFormat`: `conventional` | `gitmoji` | `simple`. Por defecto: `conventional`.
