@@ -1,4 +1,4 @@
-# auto-commit
+# VSConde AutoCommit Extension 🔧 
 
 [![VS Code](https://img.shields.io/badge/VS%20Code-Extension-007ACC?logo=visual-studio-code&logoColor=white)](https://code.visualstudio.com/)
 [![Zero AI](https://img.shields.io/badge/AI-Sin%20IA%20(Determinista)-2ea44f)](#cómo-funciona)
@@ -7,11 +7,9 @@
 
 Generador determinista de mensajes de commit sin IA para Visual Studio Code. Inspecciona los cambios de Git (añadidos, modificados, eliminados y renombrados) y da formato a los mensajes usando archivos JSON externos de idioma.
 
-> **Aviso de fork:** Este repositorio es un fork de [bracodev/auto-commit](https://github.com/bracodev/auto-commit).
-
 [Read in English](./README.md)
 
-## ¿Por qué `auto-commit`?
+## ¿Por qué VSConde AutoCommit Extension?
 
 - **Sin IA y sin latencia**: Reglas heurísticas basadas en rutas, extensiones y estado de Git, sin claves API, tokens ni llamadas de red.
 - **Idiomas en JSON externo**: Incluye `en` y `es`, y carga archivos `*.json` adicionales de forma dinámica desde una carpeta configurable.
@@ -86,10 +84,9 @@ Consulta [CONTRIBUTING.md](./CONTRIBUTING.md) para conocer las pautas de reporte
 
 ## Licencia
 
-Consulta [LICENSE](./LICENSE) para ver los términos completos de la licencia (y revisa [bracodev/auto-commit](https://github.com/bracodev/auto-commit) para el código heredado del repo original).
+Consulta [LICENSE](./LICENSE) para ver los términos completos de la licencia.
 
 ## Autor y enlaces
 
 - **Autor**: Brayan Rincón (`BRACODEV` / `BDEV`) — [braco.dev](https://braco.dev) · [hi@braco.dev](mailto:hi@braco.dev)
-- **Repositorio fork**: [github.com/heybracodev/auto-commit](https://github.com/heybracodev/auto-commit)
-- **Repositorio original**: [github.com/bracodev/auto-commit](https://github.com/bracodev/auto-commit)
+- **Repositorio**: [github.com/bracodev/vscode-auto-commit-ext](https://github.com/bracodev/vscode-auto-commit-ext)
