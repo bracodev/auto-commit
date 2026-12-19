@@ -1,0 +1,42 @@
+{
+  "meta": { "locale": "es", "name": "Español", "version": 2 },
+  "types": {
+    "feat": { "label": "funcionalidad", "emoji": "✨" },
+    "fix": { "label": "corrección", "emoji": "🐛" },
+    "docs": { "label": "documentación", "emoji": "📚" },
+    "style": { "label": "formato", "emoji": "🎨" },
+    "refactor": { "label": "refactorización", "emoji": "🔨" },
+    "test": { "label": "pruebas", "emoji": "✅" },
+    "chore": { "label": "mantenimiento", "emoji": "🔧" },
+    "build": { "label": "compilación", "emoji": "📦" },
+    "ci": { "label": "ci", "emoji": "👷" }
+  },
+  "actions": {
+    "added": "creado",
+    "modified": "modificado",
+    "deleted": "eliminado",
+    "renamed": "renombrado"
+  },
+  "phrases": {
+    "singleFile": "{verb} {file} en {scope}",
+    "singleFileNoScope": "{verb} {file}",
+    "groupInScope": "{verb} {count} archivos en {scope}",
+    "multiGroup": "{summary} en el repositorio",
+    "verbAdded": "agregar",
+    "verbModified": "actualizar",
+    "verbDeleted": "eliminar",
+    "verbRenamed": "renombrar",
+    "and": "y",
+    "introBody": "Resumen de cambios:"
+  },
+  "templates": {
+    "conventional": "{type}{scope}: {subject}",
+    "gitmoji": "{emoji} {subject}",
+    "simple": "{subject}"
+  },
+  "body": {
+    "summaryHeader": "Detalle",
+    "countsLine": "{added} creados, {modified} modificados, {deleted} eliminados y {renamed} renombrados",
+    "fileLine": "- Se ha {action} `{path}`"
+  }
+}
