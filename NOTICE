@@ -1,0 +1,7 @@
+Commit Generator (VS Code Extension)
+Copyright Brayan Rincón <dev@braco.dev>
+Website: htts://braco.dev
+
+This product includes software developed deterministically without AI or
+external LLM APIs. It integrates with the built-in Visual Studio Code Git
+extension API when available.
