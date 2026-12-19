@@ -38,5 +38,14 @@
     "summaryHeader": "Detalle",
     "countsLine": "{added} creados, {modified} modificados, {deleted} eliminados y {renamed} renombrados",
     "fileLine": "- Se ha {action} `{path}`"
+  },
+  "extendedBody": {
+    "title": "Descripción extendida",
+    "scopeLabel": "Alcance",
+    "typeLabel": "Tipo inferido",
+    "sectionAdded": "Archivos creados",
+    "sectionModified": "Archivos modificados",
+    "sectionDeleted": "Archivos eliminados",
+    "sectionRenamed": "Archivos renombrados"
   }
 }

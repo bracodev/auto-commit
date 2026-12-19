@@ -31,9 +31,52 @@ export interface ExtensionConfig {
   stageMode: StageMode;
   maxSubjectLength: number;
   includeFileList: boolean;
+  includeExtendedBody: boolean;
   ignorePatterns: string[];
   pathRules: Record<string, PathRule>;
 }
+
+export interface LocaleDictionary {
+  meta: {
+    locale: string;
+    name: string;
+    version: number;
+  };
+  types: Record<CommitType, { label: string; emoji: string }>;
+  actions: Record<ChangeKind, string>;
+  phrases?: {
+    singleFile: string;
+    singleFileNoScope: string;
+    groupInScope: string;
+    multiGroup: string;
+    verbAdded: string;
+    verbModified: string;
+    verbDeleted: string;
+    verbRenamed: string;
+    and: string;
+    introBody: string;
+  };
+  extendedBody?: {
+    title: string;
+    scopeLabel: string;
+    typeLabel: string;
+    sectionAdded: string;
+    sectionModified: string;
+    sectionDeleted: string;
+    sectionRenamed: string;
+  };
+  templates: {
+    conventional: string;
+    gitmoji: string;
+    simple: string;
+  };
+  body: {
+    summaryHeader: string;
+    countsLine: string;
+    fileLine: string;
+  };
+}
+
 
 export interface LocaleDictionary {
   meta: {
@@ -86,3 +129,4 @@ export interface LocaleDictionary {
     fileLine: string;
   };
 }
+

@@ -10,6 +10,7 @@ export function readExtensionConfig(): ExtensionConfig {
     stageMode: cfg.get<StageMode>("stageMode", "askIfBoth"),
     maxSubjectLength: cfg.get<number>("maxSubjectLength", 72),
     includeFileList: cfg.get<boolean>("includeFileList", true),
+    includeExtendedBody: cfg.get<boolean>("includeExtendedBody", true),
     ignorePatterns: cfg.get<string[]>("ignorePatterns", []),
     pathRules: cfg.get("pathRules", {}),
   };

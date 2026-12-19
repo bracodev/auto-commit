@@ -40,26 +40,32 @@ export function generateCommitMessage(
     subject,
   });
 
-  if (!config.includeFileList) {
-    return header;
+  const sections: string[] = [header];
+
+  if (config.includeExtendedBody) {
+    sections.push(buildExtendedBody(changes, counts, type, scope, locale));
   }
 
-  const countsLine = renderTemplate(locale.body.countsLine, {
-    added: String(counts.added),
-    modified: String(counts.modified),
-    deleted: String(counts.deleted),
-    renamed: String(counts.renamed),
-  });
+  if (config.includeFileList) {
+    const countsLine = renderTemplate(locale.body.countsLine, {
+      added: String(counts.added),
+      modified: String(counts.modified),
+      deleted: String(counts.deleted),
+      renamed: String(counts.renamed),
+    });
 
-  const lines = changes.map((c) =>
-    renderTemplate(locale.body.fileLine, {
-      action: locale.actions[c.kind],
-      path: c.path,
-    }),
-  );
+    const lines = changes.map((c) =>
+      renderTemplate(locale.body.fileLine, {
+        action: locale.actions[c.kind],
+        path: c.path,
+      }),
+    );
 
-  const intro = locale.phrases?.introBody ?? locale.body.summaryHeader;
-  return `${header}\n\n${intro} ${countsLine}.\n${lines.join("\n")}`;
+    const intro = locale.phrases?.introBody ?? locale.body.summaryHeader;
+    sections.push(`${intro} ${countsLine}.\n${lines.join("\n")}`);
+  }
+
+  return sections.join("\n\n");
 }
 
 function buildNaturalSubject(
@@ -201,4 +207,70 @@ function renderTemplate(
     (acc, [key, value]) => acc.replaceAll(`{${key}}`, value),
     template,
   );
+}
+
+function buildExtendedBody(
+  changes: GitFileChange[],
+  counts: Record<ChangeKind, number>,
+  type: CommitType,
+  scope: string | undefined,
+  locale: LocaleDictionary,
+): string {
+  const ext = locale.extendedBody;
+  const isEs = locale.meta.locale.startsWith("es");
+
+  const title =
+    ext?.title ?? (isEs ? "Descripción extendida" : "Extended description");
+  const typeLabel =
+    ext?.typeLabel ?? (isEs ? "Tipo inferido" : "Inferred type");
+  const scopeLabel = ext?.scopeLabel ?? (isEs ? "Alcance" : "Scope");
+
+  const grouped: Record<ChangeKind, string[]> = {
+    added: [],
+    modified: [],
+    deleted: [],
+    renamed: [],
+  };
+  for (const c of changes) {
+    grouped[c.kind].push(c.path);
+  }
+
+  const metaLines = [
+    `- ${typeLabel}: ${type} (${locale.types[type].label})`,
+    `- ${scopeLabel}: ${scope ?? (isEs ? "general" : "global")}`,
+  ];
+
+  const sections: Array<[ChangeKind, string, number]> = [
+    [
+      "added",
+      ext?.sectionAdded ?? (isEs ? "Archivos creados" : "Added files"),
+      counts.added,
+    ],
+    [
+      "modified",
+      ext?.sectionModified ??
+        (isEs ? "Archivos modificados" : "Modified files"),
+      counts.modified,
+    ],
+    [
+      "deleted",
+      ext?.sectionDeleted ?? (isEs ? "Archivos eliminados" : "Deleted files"),
+      counts.deleted,
+    ],
+    [
+      "renamed",
+      ext?.sectionRenamed ?? (isEs ? "Archivos renombrados" : "Renamed files"),
+      counts.renamed,
+    ],
+  ];
+
+  const breakdown: string[] = [];
+  for (const [kind, label, count] of sections) {
+    if (count > 0) {
+      const files = grouped[kind].map((p) => `  - \`${p}\``).join("\n");
+      breakdown.push(`- ${label} (${count}):\n${files}`);
+    }
+  }
+
+  return `${title}:\n${metaLines.join("\n")}\n${breakdown.join("\n")}`;
 }

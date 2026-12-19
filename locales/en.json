@@ -38,5 +38,14 @@
     "summaryHeader": "Details",
     "countsLine": "{added} added, {modified} modified, {deleted} deleted, and {renamed} renamed",
     "fileLine": "- {action} `{path}`"
+  },
+  "extendedBody": {
+    "title": "Extended description",
+    "scopeLabel": "Scope",
+    "typeLabel": "Inferred type",
+    "sectionAdded": "Added files",
+    "sectionModified": "Modified files",
+    "sectionDeleted": "Deleted files",
+    "sectionRenamed": "Renamed files"
   }
 }

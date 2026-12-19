@@ -128,6 +128,12 @@
           },
           "order": 8,
           "description": "Path/filename substring rules mapped to { type, scope }."
+        },
+        "autoCommit.includeExtendedBody": {
+          "type": "boolean",
+          "default": true,
+          "order": 9,
+          "description": "Include an extended description in the commit body breaking down actions, scopes, and affected files."
         }
       }
     },
