@@ -55,4 +55,34 @@ export interface LocaleDictionary {
   };
 }
 
-
+export interface LocaleDictionary {
+  meta: {
+    locale: string;
+    name: string;
+    version: number;
+  };
+  types: Record<CommitType, { label: string; emoji: string }>;
+  actions: Record<ChangeKind, string>;
+  phrases?: {
+    singleFile: string;
+    singleFileNoScope: string;
+    groupInScope: string;
+    multiGroup: string;
+    verbAdded: string;
+    verbModified: string;
+    verbDeleted: string;
+    verbRenamed: string;
+    and: string;
+    introBody: string;
+  };
+  templates: {
+    conventional: string;
+    gitmoji: string;
+    simple: string;
+  };
+  body: {
+    summaryHeader: string;
+    countsLine: string;
+    fileLine: string;
+  };
+}

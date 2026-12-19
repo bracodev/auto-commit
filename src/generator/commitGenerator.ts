@@ -23,9 +23,10 @@ export function generateCommitMessage(
   }
 
   const { type, scope } = inferTypeAndScope(changes, config);
-  const subject = buildSubject(
+  const subject = buildNaturalSubject(
     changes,
     counts,
+    scope,
     locale,
     config.maxSubjectLength,
   );
@@ -57,7 +58,114 @@ export function generateCommitMessage(
     }),
   );
 
-  return `${header}\n\n${locale.body.summaryHeader}: ${countsLine}\n${lines.join("\n")}`;
+  const intro = locale.phrases?.introBody ?? locale.body.summaryHeader;
+  return `${header}\n\n${intro} ${countsLine}.\n${lines.join("\n")}`;
+}
+
+function buildNaturalSubject(
+  changes: GitFileChange[],
+  counts: Record<ChangeKind, number>,
+  scope: string | undefined,
+  locale: LocaleDictionary,
+  maxLength: number,
+): string {
+  const phrases = locale.phrases;
+
+  if (changes.length === 1) {
+    const only = changes[0];
+    const verb = verbForKind(only.kind, phrases);
+    const readableName = humanizeFileName(path.basename(only.path));
+    const raw = scope
+      ? (phrases?.singleFile ?? "{verb} {file} in {scope}")
+          .replace("{verb}", verb)
+          .replace("{file}", readableName)
+          .replace("{scope}", scope)
+      : (phrases?.singleFileNoScope ?? "{verb} {file}")
+          .replace("{verb}", verb)
+          .replace("{file}", readableName);
+    return truncate(capitalizeFirst(raw), maxLength);
+  }
+
+  const clauses: string[] = [];
+  const joiner = phrases?.and ?? "and";
+
+  if (counts.added > 0) {
+    clauses.push(
+      `${phrases?.verbAdded ?? "add"} ${counts.added} ${pluralFiles(counts.added, locale)}`,
+    );
+  }
+  if (counts.modified > 0) {
+    clauses.push(
+      `${phrases?.verbModified ?? "update"} ${counts.modified} ${pluralFiles(counts.modified, locale)}`,
+    );
+  }
+  if (counts.deleted > 0) {
+    clauses.push(
+      `${phrases?.verbDeleted ?? "remove"} ${counts.deleted} ${pluralFiles(counts.deleted, locale)}`,
+    );
+  }
+  if (counts.renamed > 0) {
+    clauses.push(
+      `${phrases?.verbRenamed ?? "rename"} ${counts.renamed} ${pluralFiles(counts.renamed, locale)}`,
+    );
+  }
+
+  const joined = joinWithAnd(clauses, joiner);
+  const raw = scope
+    ? `${joined} in ${scope}`
+    : (phrases?.multiGroup ?? "{summary}").replace("{summary}", joined);
+
+  return truncate(capitalizeFirst(raw), maxLength);
+}
+
+function verbForKind(
+  kind: ChangeKind,
+  phrases: LocaleDictionary["phrases"],
+): string {
+  switch (kind) {
+    case "added":
+      return phrases?.verbAdded ?? "add";
+    case "modified":
+      return phrases?.verbModified ?? "update";
+    case "deleted":
+      return phrases?.verbDeleted ?? "remove";
+    case "renamed":
+      return phrases?.verbRenamed ?? "rename";
+  }
+}
+
+function pluralFiles(count: number, locale: LocaleDictionary): string {
+  const isEs = locale.meta.locale.startsWith("es");
+  if (isEs) {
+    return count === 1 ? "archivo" : "archivos";
+  }
+  return count === 1 ? "file" : "files";
+}
+
+function humanizeFileName(fileName: string): string {
+  const ext = path.extname(fileName);
+  const base = fileName.slice(0, fileName.length - ext.length);
+  const spaced = base
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ");
+  return `${spaced}${ext}`;
+}
+
+function joinWithAnd(items: string[], joiner: string): string {
+  if (items.length <= 1) {
+    return items[0] ?? "";
+  }
+  const head = items.slice(0, -1).join(", ");
+  const tail = items[items.length - 1];
+  return `${head} ${joiner} ${tail}`;
+}
+
+function capitalizeFirst(text: string): string {
+  return text ? text[0].toUpperCase() + text.slice(1) : text;
+}
+
+function truncate(text: string, maxLength: number): string {
+  return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
 }
 
 function inferTypeAndScope(
@@ -83,28 +191,6 @@ function inferTypeAndScope(
     firstDir && firstDir !== changes[0]?.path ? firstDir : undefined;
 
   return { type: hasAdded ? "feat" : "chore", scope };
-}
-
-function buildSubject(
-  changes: GitFileChange[],
-  counts: Record<ChangeKind, number>,
-  locale: LocaleDictionary,
-  maxLength: number,
-): string {
-  let raw: string;
-  if (changes.length === 1) {
-    const only = changes[0];
-    raw = `${locale.actions[only.kind]} ${path.basename(only.path)}`;
-  } else {
-    raw = renderTemplate(locale.body.countsLine, {
-      added: String(counts.added),
-      modified: String(counts.modified),
-      deleted: String(counts.deleted),
-      renamed: String(counts.renamed),
-    });
-  }
-
-  return raw.length > maxLength ? `${raw.slice(0, maxLength - 1)}…` : raw;
 }
 
 function renderTemplate(
