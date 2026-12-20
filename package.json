@@ -2,15 +2,32 @@
   "name": "git-auto-commit",
   "displayName": "Git Auto Commit",
   "publisher": "bracodev",
+  "version": "0.1.0",
   "icon": "images/icon.png",
   "pricing": "Free",
+  "description": "Automatically generates commit messages based on your Git changes without IA. Supports Conventional Commits, Gitmoji, and simple formats. Works with staged or all changes.",
   "galleryBanner": {
     "color": "#09090b",
-    "dark": true
+    "theme": "dark"
   },
-  "version": "0.1.0",
   "packageManager": "pnpm@10.6.0",
   "license": "Apache-2.0",
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "badges": [
+    {
+      "url": "https://badgen.net/vs-marketplace/v/bracodev.git-auto-commit?color=22d3ee",
+      "href": "https://marketplace.visualstudio.com/items?itemName=bracodev.git-auto-commit",
+      "description": "Visual Studio Marketplace Version"
+    },
+    {
+      "url": "https://badgen.net/badge/license/Apache-2.0/a855f7",
+      "href": "https://github.com/bracodev/vscode-auto-commit-ext/blob/main/LICENSE",
+      "description": "License"
+    }
+  ],
   "engines": {
     "vscode": "^1.85.0"
   },
