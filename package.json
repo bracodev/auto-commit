@@ -2,7 +2,7 @@
   "name": "git-auto-commit",
   "displayName": "Git Auto Commit",
   "publisher": "bracodev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "images/icon.png",
   "pricing": "Free",
   "description": "Deterministic, zero-AI commit message generator for Visual Studio Code using external JSON locales.",
