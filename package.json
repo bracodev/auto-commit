@@ -5,7 +5,9 @@
   "version": "0.1.0",
   "icon": "images/icon.png",
   "pricing": "Free",
-  "description": "Automatically generates commit messages based on your Git changes without IA. Supports Conventional Commits, Gitmoji, and simple formats. Works with staged or all changes.",
+  "description": "Deterministic, zero-AI commit message generator for Visual Studio Code using external JSON locales.",
+  "markdown": "github",
+  "qna": "marketplace",
   "galleryBanner": {
     "color": "#09090b",
     "theme": "dark"
@@ -28,8 +30,30 @@
       "description": "License"
     }
   ],
+  "keywords": [
+    "git",
+    "commit",
+    "conventional-commits",
+    "gitmoji",
+    "scm",
+    "i18n"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
   "engines": {
     "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "restrictedConfigurations": [
+        "autoCommit.localesPath"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
   },
   "repository": {
     "type": "git",
