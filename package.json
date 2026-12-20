@@ -1,161 +1,189 @@
 {
-  "name": "auto-commit",
-  "displayName": "auto-commit",
-  "description": "Deterministic zero-AI commit message generator with external JSON locales.",
+  "name": "git-auto-commit",
+  "displayName": "Git Auto Commit",
+  "publisher": "bracodev",
+  "icon": "images/icon.png",
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#09090b",
+    "dark": true
+  },
   "version": "0.1.0",
   "packageManager": "pnpm@10.6.0",
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.85.0"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bracodev/vscode-auto-commit-ext.git"
+  },
   "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "validate:locales": "node scripts/validate-locales.mjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.9.3"
+  },
   "activationEvents": [],
   "contributes": {
     "commands": [
       {
         "command": "autoCommit.generate",
-        "title": "auto-commit: Generate Commit Message",
+        "title": "Auto Commit: Generate Commit Message",
         "icon": "$(sparkle)"
       },
       {
         "command": "autoCommit.selectLanguage",
-        "title": "auto-commit: Select Language"
+        "title": "Auto Commit: Select Language"
       },
       {
         "command": "autoCommit.reloadLocales",
-        "title": "auto-commit: Reload Locales"
+        "title": "Auto Commit: Reload Locales"
       }
     ],
     "menus": {
       "scm/title": [
         {
           "command": "autoCommit.generate",
+          "when": "scmProvider == git",
           "group": "navigation"
         }
       ]
     },
     "configuration": {
-      "title": "auto-commit",
+      "title": "Git Auto Commit",
       "properties": {
         "autoCommit.language": {
+          "order": 1,
           "type": "string",
           "default": "en",
-          "order": 1,
-          "description": "Locale code to use (en, es, or any JSON file added in autoCommit.localesPath).",
-          "examples": [
+          "enum": [
             "en",
-            "es",
-            "fr",
-            "pt-BR"
-          ]
-        },
-        "autoCommit.localesPath": {
-          "type": "string",
-          "default": ".vscode/commit-locales",
-          "order": 2,
-          "description": "Folder (workspace-relative or absolute) for additional JSON locale files.",
-          "examples": [
-            ".vscode/commit-locales",
-            "locales"
-          ]
+            "es"
+          ],
+          "markdownEnumDescriptions": [
+            "%config.language.enum.en%",
+            "%config.language.enum.es%"
+          ],
+          "markdownDescription": "%config.language.description%"
         },
         "autoCommit.commitFormat": {
+          "order": 2,
           "type": "string",
+          "default": "conventional",
           "enum": [
             "conventional",
             "gitmoji",
             "simple"
           ],
-          "enumDescriptions": [
-            "Conventional: feat(scope): subject",
-            "Gitmoji: ✨ subject",
-            "Simple: subject"
+          "markdownEnumDescriptions": [
+            "%config.commitFormat.enum.conventional%",
+            "%config.commitFormat.enum.gitmoji%",
+            "%config.commitFormat.enum.simple%"
           ],
-          "default": "conventional",
-          "order": 3,
-          "description": "Commit message format."
+          "markdownDescription": "%config.commitFormat.description%"
         },
         "autoCommit.stageMode": {
+          "order": 3,
           "type": "string",
+          "default": "stagedOnly",
           "enum": [
             "stagedOnly",
             "allChanges",
             "askIfBoth"
           ],
-          "default": "askIfBoth",
-          "order": 4,
-          "description": "Which Git changes to inspect."
+          "markdownEnumDescriptions": [
+            "%config.stageMode.enum.stagedOnly%",
+            "%config.stageMode.enum.allChanges%",
+            "%config.stageMode.enum.askIfBoth%"
+          ],
+          "markdownDescription": "%config.stageMode.description%"
         },
         "autoCommit.maxSubjectLength": {
-          "type": "number",
+          "order": 4,
+          "type": "integer",
           "default": 72,
-          "minimum": 20,
+          "minimum": 30,
           "maximum": 120,
-          "order": 5,
-          "description": "Maximum length of the commit subject line."
+          "markdownDescription": "%config.maxSubjectLength.description%"
         },
         "autoCommit.includeFileList": {
+          "order": 5,
           "type": "boolean",
           "default": true,
+          "markdownDescription": "%config.includeFileList.description%"
+        },
+        "autoCommit.includeExtendedBody": {
           "order": 6,
-          "description": "Include changed files summary in the commit body."
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%config.includeExtendedBody.description%"
         },
         "autoCommit.ignorePatterns": {
+          "order": 7,
           "type": "array",
+          "default": [],
           "items": {
             "type": "string"
           },
-          "default": [
-            "package-lock.json",
-            "pnpm-lock.yaml",
-            "yarn.lock"
+          "examples": [
+            [
+              "**/package-lock.json",
+              "**/*.min.js",
+              "dist/**"
+            ]
           ],
-          "order": 7,
-          "description": "Substrings or filenames to exclude from commit analysis."
+          "markdownDescription": "%config.ignorePatterns.description%"
         },
         "autoCommit.pathRules": {
+          "order": 8,
           "type": "object",
-          "default": {
-            "README": {
-              "type": "docs",
-              "scope": "docs"
-            },
-            ".test.": {
-              "type": "test"
-            },
-            ".spec.": {
-              "type": "test"
+          "default": {},
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "markdownDescription": "%config.pathRules.prop.type%"
+              },
+              "scope": {
+                "type": "string",
+                "markdownDescription": "%config.pathRules.prop.scope%"
+              }
             }
           },
-          "order": 8,
-          "description": "Path/filename substring rules mapped to { type, scope }."
+          "defaultSnippets": [
+            {
+              "label": "%config.pathRules.snippet.label%",
+              "description": "%config.pathRules.snippet.description%",
+              "body": {
+                "${1:src/components/**}": {
+                  "type": "${2:feat}",
+                  "scope": "${3:ui}"
+                }
+              }
+            }
+          ],
+          "markdownDescription": "%config.pathRules.description%"
         },
-        "autoCommit.includeExtendedBody": {
-          "type": "boolean",
-          "default": true,
+        "autoCommit.localesPath": {
           "order": 9,
-          "description": "Include an extended description in the commit body breaking down actions, scopes, and affected files."
+          "type": "string",
+          "default": "",
+          "examples": [
+            "./.vscode/commit-locales",
+            "~/.config/autocommit/locales"
+          ],
+          "markdownDescription": "%config.localesPath.description%"
         }
       }
-    },
-    "jsonValidation": [
-      {
-        "fileMatch": [
-          "/.vscode/commit-locales/*.json",
-          "/locales/*.json"
-        ],
-        "url": "./schemas/commit-locale.schema.json"
-      }
-    ]
-  },
-  "scripts": {
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "validate:locales": "node scripts/validate-locales.mjs"
-  },
-  "devDependencies": {
-    "@types/node": "^20.19.43",
-    "@types/vscode": "^1.150.0",
-    "typescript": "^5.9.3"
+    }
   }
 }
