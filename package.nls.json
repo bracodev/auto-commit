@@ -1,0 +1,23 @@
+{
+  "config.language.description": "Locale used for generated commit messages.\n\n- **Example (`en`)**: `fix(auth): resolve token expiration`\n- **Example (`es`)**: `fix(auth): resolver expiración de token`",
+  "config.language.enum.en": "**English**: Generates commit messages in English (e.g., `feat: add login`).",
+  "config.language.enum.es": "**Español**: Generates commit messages in Spanish (e.g., `feat: agregar inicio de sesión`).",
+  "config.commitFormat.description": "Format style for the generated commit message.\n\n**Examples:**\n- `conventional`: `feat(api): add user endpoint`\n- `gitmoji`: `✨ feat(api): add user endpoint`\n- `simple`: `Add user endpoint`",
+  "config.commitFormat.enum.conventional": "Follows the **Conventional Commits** standard (`type(scope): description`).",
+  "config.commitFormat.enum.gitmoji": "Prepends a **Gitmoji** to the message (`✨ feat(ui): add button`).",
+  "config.commitFormat.enum.simple": "Plain commit message without prefixes or types (`Add login button`).",
+  "config.stageMode.description": "Determines which Git changes to inspect when generating a commit message.",
+  "config.stageMode.enum.stagedOnly": "Inspects **only** files added to the staging area (`git add`).",
+  "config.stageMode.enum.allChanges": "Inspects **all** modified and untracked files in the repository.",
+  "config.stageMode.enum.askIfBoth": "Prompts you to choose when both staged and unstaged changes exist.",
+  "config.maxSubjectLength.description": "Maximum character length for the commit subject line. `50` or `72` is recommended to prevent truncation in `git log` and GitHub.",
+  "config.includeFileList.description": "Includes the list of changed files in the commit body.\n\n**Body example:**\n`- src/auth/login.ts`\n`- src/utils/token.ts`",
+  "config.includeExtendedBody.description": "Generates an additional descriptive paragraph explaining **what** changed and **why** below the subject line.",
+  "config.ignorePatterns.description": "File **Glob** patterns to ignore when analyzing Git changes.\n\n**Example:** `[\"**/package-lock.json\", \"dist/**\", \"*.log\"]`",
+  "config.pathRules.description": "Custom rules to automatically map file paths to a commit `type` and `scope`.\n\n**Example in `settings.json`:**\n```json\n\"autoCommit.pathRules\": {\n  \"docs/**\": { \"type\": \"docs\", \"scope\": \"readme\" },\n  \"src/api/**\": { \"type\": \"feat\", \"scope\": \"api\" }\n}\n```",
+  "config.pathRules.prop.type": "Assigned commit type (e.g., `feat`, `fix`, `docs`, `chore`).",
+  "config.pathRules.prop.scope": "Assigned scope or module (e.g., `ui`, `api`, `auth`).",
+  "config.pathRules.snippet.label": "New path rule",
+  "config.pathRules.snippet.description": "Maps a directory pattern to a commit type and scope",
+  "config.localesPath.description": "Optional path (workspace-relative or absolute) to a folder containing custom JSON locale files (e.g., `fr.json`, `pt.json`). Leave empty to use built-in locales."
+}

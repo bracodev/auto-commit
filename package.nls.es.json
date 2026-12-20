@@ -1,0 +1,23 @@
+{
+  "config.language.description": "Idioma utilizado para generar los mensajes de commit.\n\n- **Ejemplo (`en`)**: `fix(auth): resolve token expiration`\n- **Ejemplo (`es`)**: `fix(auth): resolver expiración de token`",
+  "config.language.enum.en": "**English**: Genera mensajes de commit en inglés (ej. `feat: add login`).",
+  "config.language.enum.es": "**Español**: Genera mensajes de commit en español (ej. `feat: agregar inicio de sesión`).",
+  "config.commitFormat.description": "Estilo de formato para el mensaje de commit generado.\n\n**Ejemplos:**\n- `conventional`: `feat(api): agregar endpoint de usuario`\n- `gitmoji`: `✨ feat(api): agregar endpoint de usuario`\n- `simple`: `Agregar endpoint de usuario`",
+  "config.commitFormat.enum.conventional": "Sigue el estándar **Conventional Commits** (`type(scope): descripción`).",
+  "config.commitFormat.enum.gitmoji": "Incluye un **Gitmoji** al inicio del mensaje (`✨ feat(ui): agregar botón`).",
+  "config.commitFormat.enum.simple": "Mensaje directo sin prefijos ni tipos (`Agregar botón de inicio`).",
+  "config.stageMode.description": "Define qué cambios de Git se inspeccionan al generar el mensaje de commit.",
+  "config.stageMode.enum.stagedOnly": "Analiza **únicamente** los archivos agregados al área de preparación (`git add`).",
+  "config.stageMode.enum.allChanges": "Analiza **todos** los archivos modificados y sin seguimiento en el repositorio.",
+  "config.stageMode.enum.askIfBoth": "Pregunta qué cambios usar si detecta archivos tanto en *staged* como sin preparar.",
+  "config.maxSubjectLength.description": "Longitud máxima de caracteres para la primera línea (asunto) del commit. Se recomienda `50` o `72` para evitar cortes en `git log` y GitHub.",
+  "config.includeFileList.description": "Incluye la lista de archivos modificados en el cuerpo del commit.\n\n**Ejemplo en el cuerpo:**\n`- src/auth/login.ts`\n`- src/utils/token.ts`",
+  "config.includeExtendedBody.description": "Genera un párrafo descriptivo adicional explicando el **qué** y el **porqué** de los cambios debajo del asunto.",
+  "config.ignorePatterns.description": "Patrones **Glob** de archivos que se ignorarán al analizar los cambios de Git.\n\n**Ejemplo:** `[\"**/package-lock.json\", \"dist/**\", \"*.log\"]`",
+  "config.pathRules.description": "Reglas personalizadas para asignar automáticamente el `type` y `scope` según la ruta del archivo modificado.\n\n**Ejemplo en `settings.json`:**\n```json\n\"autoCommit.pathRules\": {\n  \"docs/**\": { \"type\": \"docs\", \"scope\": \"readme\" },\n  \"src/api/**\": { \"type\": \"feat\", \"scope\": \"api\" }\n}\n```",
+  "config.pathRules.prop.type": "Tipo de commit asignado (ej. `feat`, `fix`, `docs`, `chore`).",
+  "config.pathRules.prop.scope": "Ámbito o módulo asignado (ej. `ui`, `api`, `auth`).",
+  "config.pathRules.snippet.label": "Nueva regla de ruta",
+  "config.pathRules.snippet.description": "Asigna un tipo y scope según el directorio",
+  "config.localesPath.description": "Ruta opcional (relativa al workspace o absoluta) hacia una carpeta con archivos JSON de traducción personalizados (ej. `fr.json`, `pt.json`). Déjalo vacío para usar los idiomas integrados."
+}
