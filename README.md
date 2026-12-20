@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=bracodev.git-auto-commit">
-    <img src="https://badgen.net/vs-marketplace/v/bracodev.git-auto-commit?color=22d3ee" alt="Marketplace Version" />
+  <a href="https://marketplace.visualstudio.com/items?itemName=bracodev.bdev-git-auto-commit">
+    <img src="https://badgen.net/vs-marketplace/v/bracodev.bdev-git-auto-commit?color=22d3ee" alt="Marketplace Version" />
   </a>
   <a href="https://github.com/bracodev/vscode-auto-commit-ext/blob/main/LICENSE">
     <img src="https://badgen.net/badge/license/Apache-2.0/a855f7" alt="License" />
@@ -40,27 +40,27 @@
 
 ## Commands
 
-| Command                                | Description                                                                         |
-| :------------------------------------- | :---------------------------------------------------------------------------------- |
+| Command | Description |
+| :--- | :--- |
 | `Auto Commit: Generate Commit Message` | Inspects Git changes and builds a commit message using the active rules and locale. |
-| `Auto Commit: Select Language`         | Switches the active locale (`en`, `es`, or a custom JSON locale).                   |
-| `Auto Commit: Reload Locales`          | Reloads external JSON locale files from disk without restarting VS Code.            |
+| `Auto Commit: Select Language` | Switches the active locale (`en`, `es`, or a custom JSON locale). |
+| `Auto Commit: Reload Locales` | Reloads external JSON locale files from disk without restarting VS Code. |
 
 ## Configuration
 
 All settings live under the **`autoCommit`** namespace:
 
-| Setting                          | Type       | Default          | Description                                                        |
-| :------------------------------- | :--------- | :--------------- | :----------------------------------------------------------------- |
-| `autoCommit.language`            | `string`   | `"en"`           | Locale code (`en`, `es`, or custom JSON filename without `.json`). |
-| `autoCommit.commitFormat`        | `string`   | `"conventional"` | Output style: `conventional`, `gitmoji`, or `simple`.              |
-| `autoCommit.stageMode`           | `string`   | `"stagedOnly"`   | Git diff source: `stagedOnly`, `allChanges`, or `askIfBoth`.       |
-| `autoCommit.maxSubjectLength`    | `integer`  | `72`             | Maximum length for the commit subject line (`30`–`120`).           |
-| `autoCommit.includeFileList`     | `boolean`  | `true`           | Appends changed file paths to the commit body.                     |
-| `autoCommit.includeExtendedBody` | `boolean`  | `true`           | Includes an extended description paragraph in the commit body.     |
-| `autoCommit.ignorePatterns`      | `string[]` | `[]`             | Glob patterns or filenames to exclude from commit analysis.        |
-| `autoCommit.pathRules`           | `object`   | `{}`             | Maps file paths or globs to `{ "type": "...", "scope": "..." }`.   |
-| `autoCommit.localesPath`         | `string`   | `""`             | Optional folder path for additional JSON locale files.             |
+| Setting | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `autoCommit.language` | `string` | `"en"` | Locale code (`en`, `es`, or custom JSON filename without `.json`). |
+| `autoCommit.commitFormat` | `string` | `"conventional"` | Output style: `conventional`, `gitmoji`, or `simple`. |
+| `autoCommit.stageMode` | `string` | `"stagedOnly"` | Git diff source: `stagedOnly`, `allChanges`, or `askIfBoth`. |
+| `autoCommit.maxSubjectLength` | `integer` | `72` | Maximum length for the commit subject line (`30`–`120`). |
+| `autoCommit.includeFileList` | `boolean` | `true` | Appends changed file paths to the commit body. |
+| `autoCommit.includeExtendedBody` | `boolean` | `true` | Includes an extended description paragraph in the commit body. |
+| `autoCommit.ignorePatterns` | `string[]` | `[]` | Glob patterns or filenames to exclude from commit analysis. |
+| `autoCommit.pathRules` | `object` | `{}` | Maps file paths or globs to `{ "type": "...", "scope": "..." }`. |
+| `autoCommit.localesPath` | `string` | `""` | Optional folder path for additional JSON locale files. |
 
 ### Example `settings.json`
 

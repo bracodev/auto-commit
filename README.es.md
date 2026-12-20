@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=bracodev.git-auto-commit">
-    <img src="https://badgen.net/vs-marketplace/v/bracodev.git-auto-commit?color=22d3ee" alt="Versión en Marketplace" />
+  <a href="https://marketplace.visualstudio.com/items?itemName=bracodev.bdev-git-auto-commit">
+    <img src="https://badgen.net/vs-marketplace/v/bracodev.bdev-git-auto-commit?color=22d3ee" alt="Versión en Marketplace" />
   </a>
   <a href="https://github.com/bracodev/vscode-auto-commit-ext/blob/main/LICENSE">
     <img src="https://badgen.net/badge/license/Apache-2.0/a855f7" alt="Licencia" />

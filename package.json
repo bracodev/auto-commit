@@ -1,6 +1,6 @@
 {
-  "name": "git-auto-commit",
-  "displayName": "Git Auto Commit",
+  "name": "bdev-git-auto-commit",
+  "displayName": "Git Auto Commit — Zero AI",
   "publisher": "bracodev",
   "version": "0.1.1",
   "icon": "images/icon.png",
@@ -20,8 +20,8 @@
   ],
   "badges": [
     {
-      "url": "https://badgen.net/vs-marketplace/v/bracodev.git-auto-commit?color=22d3ee",
-      "href": "https://marketplace.visualstudio.com/items?itemName=bracodev.git-auto-commit",
+      "url": "https://badgen.net/vs-marketplace/v/bracodev.bdev-git-auto-commit?color=22d3ee",
+      "href": "https://marketplace.visualstudio.com/items?itemName=bracodev.bdev-git-auto-commit",
       "description": "Visual Studio Marketplace Version"
     },
     {
