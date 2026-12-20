@@ -1,0 +1,17 @@
+.vscode/**
+.github/**
+src/**
+scripts/**
+locales/**/*.schema.json
+schemas/**
+**/*.map
+**/*.ts
+!out/**/*.d.ts
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.gitignore
+.vscodeignore
+tsconfig.json
+*.vsix
+README.es.md
